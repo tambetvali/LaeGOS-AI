@@ -1,3 +1,11 @@
+![Common Laegna Computer Display](LaeGOS-Database/Gfx/LaeComputer/CommonLaegnaComputerDisplay.png)
+
+<br>
+
+---
+
+Task is below, but you might need to clarify it:
+
 Create an image of advanced computing screen.
 
 Please draw physical computer screen; it has screen combined from 9 - each side, top or corner screen is at little distance from main screen, connected with a connector. Keyboard is not visible or from angle - it's not important and it's real keyboard with some modifications. It's a visual display not an image to conceptualize around this as in diagram.
