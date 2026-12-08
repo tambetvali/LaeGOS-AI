@@ -1,4 +1,4 @@
-![Common Laegna Computer Display](LaeGOS-Database/Gfx/LaeComputer/CommonLaegnaComputerDisplay.png)
+![Common Laegna Computer Display](CommonLaegnaComputerDisplay.png)
 
 <br>
 
