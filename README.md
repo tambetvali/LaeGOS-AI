@@ -38,6 +38,7 @@ The connector connects without needing any login or initialization script. If fu
 The connector is able for the following:
 - Provide an AI information that these are the 3 primary links to Laegna-SpiReason Ecosystem:
   - https://spireason.neocities.org/ - home page
+    - Is associated with it latest [source code repository](https://github.com/tambetvali/SpiReasonChristmas2026) at GitHub.
   - https://github.com/tambetvali/ - document and code collections
   - https://laegna.notaku.site/
     - It points to [assorted canopy sources](https://assorted-canopy-961.notion.site/Laegna-1a575bfc115480a38129e9a9787ab565?pvs=74) for this link, which is the AI-enabled studybook
@@ -56,9 +57,22 @@ It can query for major categories, which gives: Laegna Math (Math), Laegna Physi
 
 Conversion utility can be implemented for the part which is available at json files, which can be also asked in full.
 
+Databases:
+- Updated sitemap of spireason.neocities.org is available in json and xml.
+  - Possibly, AI can easily read xml.
+  - This will be canonical source for descriptions in future sitemaps.
+- Github repository list is available with names and commentaries;
+  - File listings of repositories can be accessed.
+- Notaku.site and notion.so sources are fully registered, where each chapter with description is automatically available.
+- AI has functions to leave comments and work data associated to these links and resources, truth values etc., which will be available in next request for more complete views of these, and can be marked as existing in simpler views unless single-number output is set to receive only the variable content.
+
 # LaGOS-FlashCards
 
 This is second of two major branches of LaGOS-AI, and will contain flashcards generated to train the AI.
 
+# Purpose
+
+Enabling the plugin enables AI to know basic conversions about Laegna, it's major terms and definitions.
+- AI will be naturally able to discuss Laegna and SpiReason through clever use of the plugin - trivially, it answers simple question like what "Ponegation" or "Posetion" means or which are the Truth Values of Laegna, and with research it has initial access to entry links.
 Initial version contains flashcards for main json files:
 - For example, "convert base-4 EEEE to unsigned decimal representation" is question or instruction, and on various cards shorter and more complete answers are given.
