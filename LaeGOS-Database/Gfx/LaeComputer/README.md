@@ -1,5 +1,7 @@
 Create an image of advanced computing screen.
 
+Please draw physical computer screen; it has screen combined from 9 - each side, top or corner screen is at little distance from main screen, connected with a connector. Keyboard is not visible or from angle - it's not important and it's real keyboard with some modifications. It's a visual display not an image to conceptualize around this as in diagram.
+
 It's actually made from 9 connected screens, where the main screen at center is large, normal screen size, while at every edge and corner other screens are connected; screens at top and bottom are less in height, screens on left and right are less in width, and screens at corners are less in both, but the width of each screen in column, and height of each screen in row, are equal.
 
 Imagine this square of letters:
