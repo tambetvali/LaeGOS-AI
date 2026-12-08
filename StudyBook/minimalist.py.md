@@ -139,3 +139,30 @@ if __name__ == "__main__":
 ```bash
 npx @modelcontextprotocol/inspector uv run server.py
 ```
+
+---
+
+> is this free to serve such python? for example flask serving is not free and public anymore, the few which exist need reccurring login and enabling the site.
+
+**Yes, you can host a static Python MCP server publicly for free on serverless providers like Vercel or Google Cloud Run without recurring login renewals or manual "wake-up" buttons.** Because your MCP server is stateless and read-only, it fits serverless request-response architectures much better than traditional always-on Flask containers.
+
+### Why Serverless Works Better Than PythonAnywhere/Render Free Tiers
+Traditional container hosts (like PythonAnywhere, Render, or SnapDeploy) keep a background process running, so their free tiers either require you to log in periodically to renew the app or put the container to sleep after 15 minutes of inactivity—causing a 60-second cold-start delay or timeout on the next request. 
+
+In contrast, a static MCP server using **Streamable HTTP** (`stateless_http=True`) only executes when an AI client sends a JSON-RPC POST request, making it compatible with scale-to-zero serverless platforms:
+
+* **[Vercel (Hobby Tier)](https://vercel.com "Deploy MCP servers to Vercel").** Supports deploying Python and MCP servers for free with automatic HTTPS and zero recurring login renewals. Because serverless functions spin up on demand per HTTP request and spin down immediately after responding, there is no "disabled site" countdown like PythonAnywhere.
+* **[Google Cloud Run (Free Tier)](https://medium.com "Deploy Your MCP Server to Google Cloud Run (For Free)").** Offers 2 million free requests per month, automatic HTTPS URLs, and fast sub-second cold starts for lightweight Python containers without any manual dashboard renewals. *(Note: Requires a billing account on file for identity verification, though it stays \$0 within free limits).*
+* **[MCP Hosting (`mcphosting.io`)](https://mcphosting.io "MCP Hosting - Deploy Remote MCP Server for Free").** A specialized MCP hosting platform with a \$0/month free tier (up to 2 projects and 500 requests/month) built specifically for Python `FastMCP` repositories on GitHub.
+* **Oracle Cloud Always Free VM.** According to multiple commenters on [Reddit](https://reddit.com "Looking for a free Flask hosting alternative to PythonAnywhere"), Oracle Cloud's Always Free tier provides full Linux virtual machines that stay online 24/7 with no sleep timers, provided you are comfortable configuring a basic Linux server and do not leave the account completely idle.
+
+### Required Code Change for Serverless Hosting
+To host your Python `FastMCP` server on Vercel or Cloud Run instead of locally, switch from `stdio` to stateless HTTP at the bottom of your script:
+
+```python
+# Replace mcp.run(transport="stdio") with:
+if __name__ == "__main__":
+    mcp.run(transport="streamable-http", host="0.0.0.0", port=8000)
+```
+
+For Vercel specifically, you expose the FastMCP ASGI app (`app = mcp.streamable_http_app()`) inside an `api/index.py` file so Vercel routes incoming MCP client requests directly to your Python tools without keeping a background daemon alive.
