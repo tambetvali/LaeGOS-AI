@@ -4,7 +4,8 @@ Please draw physical computer screen; it has screen combined from 9 - each side,
 
 It's actually made from 9 connected screens, where the main screen at center is large, normal screen size, while at every edge and corner other screens are connected; screens at top and bottom are less in height, screens on left and right are less in width, and screens at corners are less in both, but the width of each screen in column, and height of each screen in row, are equal.
 
-Imagine this square of letters:
+I repeat: there is one sreen at both top and bottom, one screen at both left and right, one at each corner and they appear exactly at those directions, aligned with grid as in vector draw if you ask to align. It works like 3*3 table, but with large middle cell and borders.
+Imagine this square of letters.
 
 The middle screen is large, capable to display movie or game and there is space for that; so the surrounding screens are smallers, like mobiles or handheld devices (they can deattached and serve as a separate tool for their function). Physically, it's intuitive to see them as separate devices working on the same content.
 
