@@ -6,10 +6,12 @@ It's actually made from 9 connected screens, where the main screen at center is 
 
 Imagine this square of letters:
 
-JAAD
-VSSE
-VSSE
-CTTM
+The middle screen is large, capable to display movie or game and there is space for that; so the surrounding screens are smallers, like mobiles or handheld devices (they can deattached and serve as a separate tool for their function). Physically, it's intuitive to see them as separate devices working on the same content.
+
+JAAD  
+VSSE  
+VSSE  
+CTTM  
 
 The word in quotes is actual name which can be written on panel not the screen content:
 J - "Calendar" or Journal display. This shows the history of currently focused, it's parent element tree, computer and important things. It allows to work on calendard, version control, undo list etc. It also manages personal calendar and other time-related things. Here they also set the clock of the computer or check it from internet.
