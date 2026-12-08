@@ -1,6 +1,7 @@
 # LaeGOS-AI
 
 Laegna Mathematical Operating System for an AI, such as MCP interface source code.
+- Notice [here](LaeGOS-Database/Gfx/LaeComputer) are also images of Laegna Computer Design, an idea of mine. They would always look like this.
 
 ---
 
