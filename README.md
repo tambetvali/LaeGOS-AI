@@ -76,3 +76,7 @@ Enabling the plugin enables AI to know basic conversions about Laegna, it's majo
 - AI will be naturally able to discuss Laegna and SpiReason through clever use of the plugin - trivially, it answers simple question like what "Ponegation" or "Posetion" means or which are the Truth Values of Laegna, and with research it has initial access to entry links.
 Initial version contains flashcards for main json files:
 - For example, "convert base-4 EEEE to unsigned decimal representation" is question or instruction, and on various cards shorter and more complete answers are given.
+- Manually written code for all conversions will be used for generation of LaeGOS code later:
+  - Reflection will be added to documentation, so that instead of only querying the functions, AI can access function structure and source code.
+  - LaeGOS *milestones* will be implemented in abstract manner, i.e. which would be phases and options for different ports and implementations of LaeGOS.
+    - This structure, for advanced AI, would work to always know what to do next.
