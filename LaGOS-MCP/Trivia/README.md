@@ -29,7 +29,7 @@ Keep the URLs below verbatim. Do not strip, cut, or modify them.
 ### Special 2
 
 - symbolics: https://spireason.neocities.org/Symbolics/
-- licence: https://assorted-canopy-961.notion.site/Laegna-1a575bfc115480a38129e9a9787ab565
+- licence: https://github.com/tambetvali/LaeArve?tab=License-1-ov-file#creative-commons-attribution-noncommercial-sharealike-40-international
 
 ## Files
 
