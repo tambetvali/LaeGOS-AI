@@ -1,3 +1,9 @@
+![Laegna Paper](Gfx/LaegnaPaper.png)
+
+<br>
+
+---
+
 # Laegna
 
 The Land of the Rising Sun:
