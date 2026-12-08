@@ -1,3 +1,40 @@
+> Can you analyze the question given the task; analyze which tools are needed and how the implementation goes, also give the basic time esimations of programmer + AI, their percentages of total of such calculation, and explain what it means to get the main site list first, and continue interatively.
+
+To build a simple, static MCP server in Python that serves documentation and answers questions from tables and JSON files, **the entire implementation typically takes 1.5 to 3 hours using a Programmer + AI workflow, with AI handling roughly 65% of the effort and the programmer handling 35%.**
+
+### 1. Task Analysis & Required Tools
+Because your data is static, read-only, and file-based, you do not need databases, authentication, or network hosting. The architecture requires only four core tools:
+* **Project & Environment Manager (`uv`).** Creates an isolated Python environment and executes the server smoothly for MCP clients.
+* **MCP Framework (`mcp` / `FastMCP`).** Wraps standard Python functions into `@mcp.resource()` endpoints (for static docs) and `@mcp.tool()` endpoints (for querying JSON/tables).
+* **Data Layer (`json`, `pathlib`, and `pandas` or `duckdb`).** Loads your files into memory once at startup so queries execute instantaneously without disk I/O overhead.
+* **Validation Tool (`MCP Inspector`).** Tests your tools and resources locally via a web UI before you connect an LLM client.
+
+### 2. Implementation Workflow
+1. **Initialize Project.** Run `uv init` and `uv add "mcp[cli]"` (plus `pandas` if using CSV/Excel files) to set up dependencies.
+2. **Load Static Assets at Startup.** Read your Markdown docs and parse your JSON/table files into global variables at the top of `server.py`.
+3. **Define MCP Primitives.** Expose documentation via `@mcp.resource("docs://...")` so the AI can read full context, and expose targeted search/filter functions via `@mcp.tool()` so the AI can look up specific rows or keys.
+4. **Verify via Inspector.** Run `npx @modelcontextprotocol/inspector uv run server.py` to test edge cases and confirm clean JSON-RPC responses.
+5. **Connect Client.** Add the `uv run` command to your client's config file (such as `claude_desktop_config.json` or Cursor's MCP settings).
+
+### 3. Time Estimation & Effort Breakdown (Programmer + AI)
+For a lightweight static MCP server, an AI-assisted workflow reduces boilerplate coding and debugging dramatically compared to manual coding:
+
+| Phase | Programmer Role | AI Role | Estimated Time | Programmer % | AI % |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Setup & Scaffolding** | Run `uv` commands; organize `docs/` and `data/` folders. | Generate `pyproject.toml` and starter `server.py` boilerplate. | 15–20 mins | 40% | 60% |
+| **2. Schema & Data Parsing** | Provide sample JSON/table headers and clarify edge cases. | Write file loaders, Pydantic schemas, and search/filter logic. | 30–60 mins | 25% | 75% |
+| **3. Testing & Inspection** | Run MCP Inspector; verify real queries against actual data. | Diagnose traceback errors, `stdio` print leaks, or schema bugs. | 30–60 mins | 40% | 60% |
+| **4. Client Integration** | Paste config JSON into client; run end-to-end prompt tests. | Generate exact client JSON config and refine tool docstrings. | 15–40 mins | 35% | 65% |
+| **Total** | **Architecture, data verification, and testing.** | **Code generation, query logic, and debugging.** | **1.5 – 3 hours** | **~35%** | **~65%** |
+
+### 4. "Get the Main Site List First, and Continue Iteratively"
+In the context of building a documentation and data MCP, this phrase describes a **two-tier retrieval strategy** (also called progressive disclosure):
+* **Get the Main Site List First (Discovery).** Instead of dumping every documentation page or massive JSON table into the AI's context window at once, your first resource or tool returns a lightweight index or table of contents (e.g., a list of available doc titles, file names, or table column headers).
+* **Continue Iteratively (Targeted Drill-Down).** Once the AI sees the main list, it decides which specific item is relevant to the user's question and calls a second tool to fetch only that specific document section or filtered JSON row.
+* **Why This Matters.** It prevents token bloat, lowers latency, and keeps the LLM focused on accurate data rather than getting lost in irrelevant files.
+
+---
+
 > Which tools would enable mcp development with python; given I want to create simple, static mcp which can only provide documentation and answer questions based on simple table and json files?
 
 **For a small, read-only Python MCP server, use the official `mcp` Python SDK with its FastMCP API, `uv` for project management, and Python’s built-in `json`/`csv` modules. Expose documentation as MCP resources and expose table/JSON lookups as narrowly defined tools; you probably do not need a vector database, LangChain, or an LLM inside the server.**
