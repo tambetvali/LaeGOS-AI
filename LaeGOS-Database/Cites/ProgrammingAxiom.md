@@ -1,7 +1,7 @@
 # Laegna 1st
 ## Programming thesis
 
-Every syntax leaves one corner of rectangle open.
+> Every syntax leaves one corner of rectangle open.
 
 ---
 
