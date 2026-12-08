@@ -1,3 +1,7 @@
+***The following is common Laegna Computer display as I've thought, but Acne should also give window selector, start menu / program execution etc.***
+
+<br>
+
 ![Common Laegna Computer Display](CommonLaegnaComputerDisplay.png)
 
 <br>
