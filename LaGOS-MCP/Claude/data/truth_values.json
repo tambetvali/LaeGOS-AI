@@ -1,0 +1,54 @@
+{
+ "_doc": "The four Laegna truth values (IOAE). Values come from SheepCounter1/sheepcounter.json (R=1 ring). I,O,A,E and I,A,E,O are the two letterings (pessimistic and optimistic order); the ring order of signed values is I(-2) O(-1) A(+1) E(+2). 'O/A' alone are the binary False/True (octavian system); I and E are accelerations relative to them. Specials: W(-inf) V(-0, unknown) U(+0, unknown) ∩(+inf).",
+ "access": "Ord",
+ "values": [
+  {
+   "letter": "I",
+   "name": "Negotion",
+   "label": "Negotion No",
+   "signed": -2,
+   "unsigned": 1,
+   "description": "Deep negative assertion; X-linear -2",
+   "note": "pessimistic I / optimistic A in alternate lettering"
+  },
+  {
+   "letter": "O",
+   "name": "Negation",
+   "label": "Negation Ne",
+   "signed": -1,
+   "unsigned": 2,
+   "description": "Simple negative assertion; X-linear -1",
+   "note": ""
+  },
+  {
+   "letter": "A",
+   "name": "Position",
+   "label": "Position To",
+   "signed": 1,
+   "unsigned": 3,
+   "description": "Simple positive assertion; X-linear +1",
+   "note": ""
+  },
+  {
+   "letter": "E",
+   "name": "Posetion",
+   "label": "Posetion Po",
+   "signed": 2,
+   "unsigned": 4,
+   "description": "Strong positive assertion; X-linear +2",
+   "note": ""
+  }
+ ],
+ "specials": {
+  "W": "-inf, Heaven's gate (higher exponential boundary)",
+  "V": "-0 unknown (y-axis uncertainty)",
+  "U": "+0 unknown (z-axis uncertainty)",
+  "∩": "+inf, lower logarithmic boundary"
+ },
+ "sources": [
+  "https://github.com/tambetvali/Laegna-Sheep-Counters/blob/main/SheepCounter1/sheepcounter.json",
+  "https://github.com/tambetvali/LaegnaDocumentation/blob/main/Introduction.md",
+  "https://spireason.neocities.org (cheat sheets in left menu)"
+ ],
+ "caveat": "Some drafts in LaeGOS-Alpha tabulate I/O/A/E differently (e.g. I Ching mappings). The Sheep Counter numeric mapping is the canonical machine-readable one."
+}

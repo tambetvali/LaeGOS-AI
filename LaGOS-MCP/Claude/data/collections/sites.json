@@ -1,0 +1,41 @@
+{
+ "collection": "sites",
+ "items": [
+  {
+   "id": "home",
+   "url": "https://spireason.neocities.org"
+  },
+  {
+   "id": "notion_database",
+   "url": "https://laegna.notaku.site"
+  },
+  {
+   "id": "github",
+   "url": "https://github.com/tambetvali"
+  },
+  {
+   "id": "docs_repo",
+   "url": "https://github.com/tambetvali/LaegnaDocumentation"
+  },
+  {
+   "id": "claude_repo",
+   "url": "https://github.com/tambetvali/ClaudeLaegnaSpireason"
+  },
+  {
+   "id": "mcp_repo",
+   "url": "https://github.com/tambetvali/LaeGOS-AI"
+  },
+  {
+   "id": "sheep_counters",
+   "url": "https://github.com/tambetvali/Laegna-Sheep-Counters"
+  },
+  {
+   "id": "logo_gallery",
+   "url": "https://github.com/tambetvali/Laegna-Logo-Gallery"
+  },
+  {
+   "id": "laegos_widgets_live",
+   "url": "https://laegna.pythonanywhere.com/"
+  }
+ ]
+}

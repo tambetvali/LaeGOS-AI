@@ -1,0 +1,45 @@
+{
+ "collection": "logos",
+ "items": [
+  {
+   "id": "laegna",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/LaegnaLogo.png",
+   "summary": "Laegna logo"
+  },
+  {
+   "id": "laegna_dao",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/LaegnaDao.png",
+   "summary": "Laegna Dao logo (four colours of the four books)"
+  },
+  {
+   "id": "spireason",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/SpiReasonsLogoClean.png",
+   "summary": "SpiReason clean logo"
+  },
+  {
+   "id": "laegna_spireason",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/LaegnaSpiReason.png",
+   "summary": "Laegna and SpiReason combined"
+  },
+  {
+   "id": "laegna_spireason_2",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/LaegnaSpiReason2.png",
+   "summary": "Laegna and SpiReason combined, variant 2"
+  },
+  {
+   "id": "laegna_spireason_3_copilot",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/LaegnaSpiReason3CoPilot.png",
+   "summary": "Combined variant 3, by CoPilot"
+  },
+  {
+   "id": "spibody",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/SpiBodySymbol.png",
+   "summary": "SpiBody symbol"
+  },
+  {
+   "id": "spibody_2",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/SpiBody%202.png",
+   "summary": "SpiBody 2"
+  }
+ ]
+}

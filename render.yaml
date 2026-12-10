@@ -1,0 +1,12 @@
+# Render blueprint (also fine for Fly.io / Railway / Koyeb: use the Dockerfile).
+services:
+  - type: web
+    name: laegos-mcp-claude
+    runtime: docker
+    dockerfilePath: ./LaGOS-MCP/Claude/Dockerfile
+    dockerContext: .
+    plan: free
+    healthCheckPath: /mcp
+    envVars:
+      - key: PORT
+        value: "10000"

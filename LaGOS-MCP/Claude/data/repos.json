@@ -1,0 +1,600 @@
+{
+ "_doc": "Short summaries of tambetvali's public repos. Seed from GitHub on 2026-12-10 (99 repos total, ~90 listed); refresh with LaGOS-Common/scripts/build_repos.py. Ask for the list, or one repo by name.",
+ "owner": "tambetvali",
+ "repos": [
+  {
+   "name": "LaegnaAIBasics",
+   "url": "https://github.com/tambetvali/LaegnaAIBasics",
+   "created": "2025-04",
+   "summary": "Introduction to Deep Learning AIs (perceptron, open source)"
+  },
+  {
+   "name": "LaegnaAITraining",
+   "url": "https://github.com/tambetvali/LaegnaAITraining",
+   "created": "2026-01",
+   "summary": "Introduction to fine-tuning and training AI (litgpt)"
+  },
+  {
+   "name": "LaegnaAIExperiments",
+   "url": "https://github.com/tambetvali/LaegnaAIExperiments",
+   "created": "2026-01",
+   "summary": "AI's love of creating other AIs; Python experiments"
+  },
+  {
+   "name": "LaegnaPracticalAI",
+   "url": "https://github.com/tambetvali/LaegnaPracticalAI",
+   "created": "2026-01",
+   "summary": "How to practise AI: document collections, Anki, Obsidian, Notion"
+  },
+  {
+   "name": "LaegnaAIHDvisualization",
+   "url": "https://github.com/tambetvali/LaegnaAIHDvisualization",
+   "created": "2026-02",
+   "summary": "High-dimensional visualization of AI networks"
+  },
+  {
+   "name": "LaegnaAIMLBasics",
+   "url": "https://github.com/tambetvali/LaegnaAIMLBasics",
+   "created": "2026-02",
+   "summary": "Machine Learning basics, companion to Deep Learning basics"
+  },
+  {
+   "name": "LaegnaAIHooksAndBones",
+   "url": "https://github.com/tambetvali/LaegnaAIHooksAndBones",
+   "created": "2026-01",
+   "summary": "Where users hook themselves to an AI and terraform"
+  },
+  {
+   "name": "LaegnaAITrainer",
+   "url": "https://github.com/tambetvali/LaegnaAITrainer",
+   "created": "2025-04",
+   "summary": "AI trainer (early)"
+  },
+  {
+   "name": "LaeArve",
+   "url": "https://github.com/tambetvali/LaeArve",
+   "created": "2025-03",
+   "summary": "Intro to Laegna math/logic for AI fine-tuning (infinity, zero)"
+  },
+  {
+   "name": "LaeMath",
+   "url": "https://github.com/tambetvali/LaeMath",
+   "created": "2026-02",
+   "summary": "Laegna mathematical primitives (API, theory)"
+  },
+  {
+   "name": "LaeComplex",
+   "url": "https://github.com/tambetvali/LaeComplex",
+   "created": "2026-10",
+   "summary": "Basis for Laegna complex numbers"
+  },
+  {
+   "name": "LaeSpiEssentialTheorems",
+   "url": "https://github.com/tambetvali/LaeSpiEssentialTheorems",
+   "created": "2025-08",
+   "summary": "Fundamental theorems of Laegna and SpiReason"
+  },
+  {
+   "name": "LaeLane",
+   "url": "https://github.com/tambetvali/LaeLane",
+   "created": "2026-06",
+   "summary": "Lanes generator (Python); source of gosdb lanes"
+  },
+  {
+   "name": "LaeGOS",
+   "url": "https://github.com/tambetvali/LaeGOS",
+   "created": "2026-06",
+   "summary": "Laegna Calculator Operating System"
+  },
+  {
+   "name": "LaeGOS-Alpha",
+   "url": "https://github.com/tambetvali/LaeGOS-Alpha",
+   "created": "2026-10",
+   "summary": "Initial LaeGOS development repo (Skydrive, DataCore, Metronomics)"
+  },
+  {
+   "name": "LaeGOS-Widgets",
+   "url": "https://github.com/tambetvali/LaeGOS-Widgets",
+   "created": "2026-06",
+   "summary": "Source of laegna.pythonanywhere.com: LaeGOS widgets and simulations"
+  },
+  {
+   "name": "LaeGOS-Drivers-LaeAutomate",
+   "url": "https://github.com/tambetvali/LaeGOS-Drivers-LaeAutomate",
+   "created": "2026-06",
+   "summary": "Math and math-db driver for LaeGOS; gosdb, canvas, lanes"
+  },
+  {
+   "name": "LaeGOS-AI",
+   "url": "https://github.com/tambetvali/LaeGOS-AI",
+   "created": "2026-12",
+   "summary": "Mathematical OS for an AI: MCP interface source code"
+  },
+  {
+   "name": "LaGOS-Physics-Laegna",
+   "url": "https://github.com/tambetvali/LaGOS-Physics-Laegna",
+   "created": "2026-10",
+   "summary": "LaGOS: quaternary concurrent operating system of Nature"
+  },
+  {
+   "name": "LaegnaPhysics",
+   "url": "https://github.com/tambetvali/LaegnaPhysics",
+   "created": "2026-07",
+   "summary": "Laegna math-based physics"
+  },
+  {
+   "name": "LaegnaNumberSystems",
+   "url": "https://github.com/tambetvali/LaegnaNumberSystems",
+   "created": "2026-10",
+   "summary": "Overviews of Laegna number systems"
+  },
+  {
+   "name": "LaTecimalSystem",
+   "url": "https://github.com/tambetvali/LaTecimalSystem",
+   "created": "2026-10",
+   "summary": "LaTec: Laegna Tecimal System"
+  },
+  {
+   "name": "Laegna18",
+   "url": "https://github.com/tambetvali/Laegna18",
+   "created": "2026-07",
+   "summary": "Laegna 18 number system"
+  },
+  {
+   "name": "LaeCombenator",
+   "url": "https://github.com/tambetvali/LaeCombenator",
+   "created": "2026-10",
+   "summary": "Lists and floats all Combenations"
+  },
+  {
+   "name": "LaeMathArt",
+   "url": "https://github.com/tambetvali/LaeMathArt",
+   "created": "2026-10",
+   "summary": "Disposition mathematics: symmetries and coherences"
+  },
+  {
+   "name": "laTHERMOSis",
+   "url": "https://github.com/tambetvali/laTHERMOSis",
+   "created": "2026-10",
+   "summary": "Thermodynamic Laegna terms"
+  },
+  {
+   "name": "laGEOsis",
+   "url": "https://github.com/tambetvali/laGEOsis",
+   "created": "2026-06",
+   "summary": "Laegna center of geometry and geography"
+  },
+  {
+   "name": "LaegnaDiscreteBinaryIntegrals",
+   "url": "https://github.com/tambetvali/LaegnaDiscreteBinaryIntegrals",
+   "created": "2026-07",
+   "summary": "Discrete binary integrals"
+  },
+  {
+   "name": "ImplementationBinaryLaegna",
+   "url": "https://github.com/tambetvali/ImplementationBinaryLaegna",
+   "created": "2026-07",
+   "summary": "Mapping Laegna numbers to binary systems"
+  },
+  {
+   "name": "FrequencyCalculator",
+   "url": "https://github.com/tambetvali/FrequencyCalculator",
+   "created": "2026-09",
+   "summary": "Frequency calculator task"
+  },
+  {
+   "name": "laegna-octave-lab",
+   "url": "https://github.com/tambetvali/laegna-octave-lab",
+   "created": "2026-09",
+   "summary": "Octavian alt calculator"
+  },
+  {
+   "name": "LaeLogecsLogex",
+   "url": "https://github.com/tambetvali/LaeLogecsLogex",
+   "created": "2026-06",
+   "summary": "Programming Laegna Logecs and Logex automation"
+  },
+  {
+   "name": "FuzzyLogecs",
+   "url": "https://github.com/tambetvali/FuzzyLogecs",
+   "created": "2026-06",
+   "summary": "Laegna fuzzy logecs"
+  },
+  {
+   "name": "LaegnaBaseAlphabet",
+   "url": "https://github.com/tambetvali/LaegnaBaseAlphabet",
+   "created": "2026-07",
+   "summary": "Laegna letters and their meanings"
+  },
+  {
+   "name": "LaegnaDocumentation",
+   "url": "https://github.com/tambetvali/LaegnaDocumentation",
+   "created": "2025-04",
+   "summary": "Neutral portal to the repos: texts and code to teach an AI"
+  },
+  {
+   "name": "LaegnaPDFSources",
+   "url": "https://github.com/tambetvali/LaegnaPDFSources",
+   "created": "2026-08",
+   "summary": "Original Laegna documents (PDF sources)"
+  },
+  {
+   "name": "DbZ-Laegna-Division-By-Zero.md",
+   "url": "https://github.com/tambetvali/DbZ-Laegna-Division-By-Zero.md",
+   "created": "2026-12",
+   "summary": "Division by zero; AI-visible repo; Kybalion material"
+  },
+  {
+   "name": "Laegna-Sheep-Counters",
+   "url": "https://github.com/tambetvali/Laegna-Sheep-Counters",
+   "created": "2026-12",
+   "summary": "Sheep Counters: Laegna number counting data (Ord numbers)"
+  },
+  {
+   "name": "Laegna-Logo-Gallery",
+   "url": "https://github.com/tambetvali/Laegna-Logo-Gallery",
+   "created": "2026-12",
+   "summary": "Logos of Laegna, SpiReason, SpiBody"
+  },
+  {
+   "name": "ClaudeLaegnaSpireason",
+   "url": "https://github.com/tambetvali/ClaudeLaegnaSpireason",
+   "created": "2026-12",
+   "summary": "Claude's notes, criticism, discoveries, plans"
+  },
+  {
+   "name": "CoPilotRealmsOfLaegna",
+   "url": "https://github.com/tambetvali/CoPilotRealmsOfLaegna",
+   "created": "2026-12",
+   "summary": "Copilot research lab for Laegna"
+  },
+  {
+   "name": "SpiReasonChristmas2026",
+   "url": "https://github.com/tambetvali/SpiReasonChristmas2026",
+   "created": "2026-12",
+   "summary": "Copy of SpiReason for GitHub work, finalization ~Christmas 2026"
+  },
+  {
+   "name": "SpireasonWebsite31122025",
+   "url": "https://github.com/tambetvali/SpireasonWebsite31122025",
+   "created": "2025-12",
+   "summary": "Complete backup of the SpiReason website (PDFs and links)"
+  },
+  {
+   "name": "SpireasonWebsite17052026",
+   "url": "https://github.com/tambetvali/SpireasonWebsite17052026",
+   "created": "2026-05",
+   "summary": "Major website update snapshot"
+  },
+  {
+   "name": "SpireasonWebsite14072026-Art",
+   "url": "https://github.com/tambetvali/SpireasonWebsite14072026-Art",
+   "created": "2026-07",
+   "summary": "Artistic version of the SpiReason home site"
+  },
+  {
+   "name": "ObsidianLaegna31122025",
+   "url": "https://github.com/tambetvali/ObsidianLaegna31122025",
+   "created": "2025-12",
+   "summary": "Notion export as Obsidian-like md filesystem"
+  },
+  {
+   "name": "LaegnaSpireasonAtlasByCoPilot",
+   "url": "https://github.com/tambetvali/LaegnaSpireasonAtlasByCoPilot",
+   "created": "2026-06",
+   "summary": "Laegna-Spireason Atlas Gallery"
+  },
+  {
+   "name": "laegna-cosmic-void",
+   "url": "https://github.com/tambetvali/laegna-cosmic-void",
+   "created": "2025-10",
+   "summary": "Two-fold brochure for scientists: theorems and logecs ponegator"
+  },
+  {
+   "name": "logecs-pathways-unfold",
+   "url": "https://github.com/tambetvali/logecs-pathways-unfold",
+   "created": "2025-09",
+   "summary": "Website introducing the math and theory"
+  },
+  {
+   "name": "laegna-visionary-haven",
+   "url": "https://github.com/tambetvali/laegna-visionary-haven",
+   "created": "2025-09",
+   "summary": "Another intro to Laegna and SpiReason"
+  },
+  {
+   "name": "call-to-cooperate",
+   "url": "https://github.com/tambetvali/call-to-cooperate",
+   "created": "2025-09",
+   "summary": "Call to cooperate"
+  },
+  {
+   "name": "SpiBody",
+   "url": "https://github.com/tambetvali/SpiBody",
+   "created": "2025-07",
+   "summary": "Body+Mind somatic method and process"
+  },
+  {
+   "name": "laegna-spibody-path",
+   "url": "https://github.com/tambetvali/laegna-spibody-path",
+   "created": "2025-09",
+   "summary": "Intro page for SpiBody"
+  },
+  {
+   "name": "soma-material-path",
+   "url": "https://github.com/tambetvali/soma-material-path",
+   "created": "2025-09",
+   "summary": "Three steps from somatic meditation to exercise"
+  },
+  {
+   "name": "SpiZenTao",
+   "url": "https://github.com/tambetvali/SpiZenTao",
+   "created": "2026-06",
+   "summary": "SpiBody 2 + Principles of Material Magic 2"
+  },
+  {
+   "name": "SpiritualReasoningLogecs",
+   "url": "https://github.com/tambetvali/SpiritualReasoningLogecs",
+   "created": "2026-07",
+   "summary": "How SpiReason is supported by Laegna Logecs"
+  },
+  {
+   "name": "SimplyAboutInfinities",
+   "url": "https://github.com/tambetvali/SimplyAboutInfinities",
+   "created": "2026-05",
+   "summary": "Essential text of Laegna on infinities, long and short"
+  },
+  {
+   "name": "ConjecturesWithTheorems",
+   "url": "https://github.com/tambetvali/ConjecturesWithTheorems",
+   "created": "2026-05",
+   "summary": "Scientific landscape of infinite play"
+  },
+  {
+   "name": "Landscopes",
+   "url": "https://github.com/tambetvali/Landscopes",
+   "created": "2026-05",
+   "summary": "Scoping landscapes"
+  },
+  {
+   "name": "LaeChing",
+   "url": "https://github.com/tambetvali/LaeChing",
+   "created": "2026-10",
+   "summary": "Laegna interpretation of Daoist and I Ching symbolics"
+  },
+  {
+   "name": "LaegnaioTaeEvolution",
+   "url": "https://github.com/tambetvali/LaegnaioTaeEvolution",
+   "created": "2026-07",
+   "summary": "Evolution theory in four letters"
+  },
+  {
+   "name": "LaegnaMythos",
+   "url": "https://github.com/tambetvali/LaegnaMythos",
+   "created": "2026-07",
+   "summary": "Graphical realm of Laegna Mythos (fractal)"
+  },
+  {
+   "name": "OceanReflectedInTeardrop.intuition",
+   "url": "https://github.com/tambetvali/OceanReflectedInTeardrop.intuition",
+   "created": "2026-07",
+   "summary": "Intuitive understanding in arts and proto-sciences"
+  },
+  {
+   "name": "LaeStaDesc",
+   "url": "https://github.com/tambetvali/LaeStaDesc",
+   "created": "2026-07",
+   "summary": "Sta (stable terrain) and Desc (foundation disc)"
+  },
+  {
+   "name": "Immortalitesimal",
+   "url": "https://github.com/tambetvali/Immortalitesimal",
+   "created": "2026-06",
+   "summary": "Immortalitesimal life"
+  },
+  {
+   "name": "BulkLoad",
+   "url": "https://github.com/tambetvali/BulkLoad",
+   "created": "2026-05",
+   "summary": "Things that grow like bulk in life"
+  },
+  {
+   "name": "IlluminationSimulatorCapable",
+   "url": "https://github.com/tambetvali/IlluminationSimulatorCapable",
+   "created": "2026-05",
+   "summary": "How to build social simulations"
+  },
+  {
+   "name": "BinaryThinkingForMakingEnemies",
+   "url": "https://github.com/tambetvali/BinaryThinkingForMakingEnemies",
+   "created": "2026-06",
+   "summary": "How binary thinking makes enemies"
+  },
+  {
+   "name": "Blamers",
+   "url": "https://github.com/tambetvali/Blamers",
+   "created": "2025-10",
+   "summary": "Commentable version; blamers' comments represented"
+  },
+  {
+   "name": "TalesAndStoriesOfMeAndAnAI",
+   "url": "https://github.com/tambetvali/TalesAndStoriesOfMeAndAnAI",
+   "created": "2026-04",
+   "summary": "Trilogy of archetypes: genius, talent, love"
+  },
+  {
+   "name": "TalesAndStoriesOfMeAndAnAI2",
+   "url": "https://github.com/tambetvali/TalesAndStoriesOfMeAndAnAI2",
+   "created": "2026-05",
+   "summary": "More stories"
+  },
+  {
+   "name": "LaeAI4Axiomator-YamaGotchi",
+   "url": "https://github.com/tambetvali/LaeAI4Axiomator-YamaGotchi",
+   "created": "2026-07",
+   "summary": "Advanced fourth Laegna AI course"
+  },
+  {
+   "name": "exponometer.app",
+   "url": "https://github.com/tambetvali/exponometer.app",
+   "created": "2026-02",
+   "summary": "Exponometer: point acceleration measurement, DL"
+  },
+  {
+   "name": "RedRebol.lang",
+   "url": "https://github.com/tambetvali/RedRebol.lang",
+   "created": "2026-06",
+   "summary": "Background research on Red and Rebol"
+  },
+  {
+   "name": "RedParser.dev",
+   "url": "https://github.com/tambetvali/RedParser.dev",
+   "created": "2026-07",
+   "summary": "Dev environment for RedParser"
+  },
+  {
+   "name": "ImperativeLogical.lang",
+   "url": "https://github.com/tambetvali/ImperativeLogical.lang",
+   "created": "2026-02",
+   "summary": "Imperative logical language"
+  },
+  {
+   "name": "Vikingers",
+   "url": "https://github.com/tambetvali/Vikingers",
+   "created": "2026-10",
+   "summary": "Tourist maps to fantasy"
+  },
+  {
+   "name": "PersonalPage",
+   "url": "https://github.com/tambetvali/PersonalPage",
+   "created": "2025-10",
+   "summary": "Tambet Väli personal page"
+  },
+  {
+   "name": "tambetvali",
+   "url": "https://github.com/tambetvali/tambetvali",
+   "created": "2026-07",
+   "summary": "Profile repo with image galleries"
+  },
+  {
+   "name": "bind",
+   "url": "https://github.com/tambetvali/bind",
+   "created": "2026-06",
+   "summary": "Online version of bind-kappa"
+  },
+  {
+   "name": "docu-deploy-ai",
+   "url": "https://github.com/tambetvali/docu-deploy-ai",
+   "created": "2025-09",
+   "summary": "Collect documentation and deploy an AI interface"
+  },
+  {
+   "name": "MDCode",
+   "url": "https://github.com/tambetvali/MDCode",
+   "created": "2025-04",
+   "summary": "MD code (Python)"
+  },
+  {
+   "name": "LaegnaSpider",
+   "url": "https://github.com/tambetvali/LaegnaSpider",
+   "created": "2025-04",
+   "summary": "Laegna spider"
+  },
+  {
+   "name": "LaegnaFS",
+   "url": "https://github.com/tambetvali/LaegnaFS",
+   "created": "2025-04",
+   "summary": "Laegna file system"
+  },
+  {
+   "name": "LaegnaWebsite",
+   "url": "https://github.com/tambetvali/LaegnaWebsite",
+   "created": "2025-04",
+   "summary": "Early website"
+  },
+  {
+   "name": "LaeGNAfantasy123",
+   "url": "https://github.com/tambetvali/LaeGNAfantasy123",
+   "created": "2025-04",
+   "summary": "Early Python experiment"
+  },
+  {
+   "name": "laegnaai-integrative-platform-for-spiritual-ethical-and-infinite-logic-in-artificial-intelligence",
+   "url": "https://github.com/tambetvali/laegnaai-integrative-platform-for-spiritual-ethical-and-infinite-logic-in-artificial-intelligence",
+   "created": "2026-12",
+   "summary": "Blink-made web app"
+  },
+  {
+   "name": "chakrasociety-exploring-human-and-social-chakras-across-traditions-and-elements",
+   "url": "https://github.com/tambetvali/chakrasociety-exploring-human-and-social-chakras-across-traditions-and-elements",
+   "created": "2026-12",
+   "summary": "Blink-made web app"
+  },
+  {
+   "name": "docs",
+   "url": "https://github.com/tambetvali/docs",
+   "created": "2026-01",
+   "summary": "Docs (MDX)"
+  },
+  {
+   "name": "mind-spark-visions",
+   "url": "https://github.com/tambetvali/mind-spark-visions",
+   "created": "2026-02",
+   "summary": "Web app (TypeScript)"
+  },
+  {
+   "name": "nexus-warp",
+   "url": "https://github.com/tambetvali/nexus-warp",
+   "created": "2026-02",
+   "summary": "Web app (TypeScript)"
+  },
+  {
+   "name": "guide-to-ai-bloom",
+   "url": "https://github.com/tambetvali/guide-to-ai-bloom",
+   "created": "2026-02",
+   "summary": "Web app (TypeScript)"
+  },
+  {
+   "name": "ai-jungle-viz",
+   "url": "https://github.com/tambetvali/ai-jungle-viz",
+   "created": "2026-02",
+   "summary": "Web app (TypeScript)"
+  },
+  {
+   "name": "embrace-data-whispers",
+   "url": "https://github.com/tambetvali/embrace-data-whispers",
+   "created": "2026-02",
+   "summary": "Web app (TypeScript)"
+  },
+  {
+   "name": "theorem-theater",
+   "url": "https://github.com/tambetvali/theorem-theater",
+   "created": "2026-02",
+   "summary": "Web app (TypeScript)"
+  },
+  {
+   "name": "exponential-whispers",
+   "url": "https://github.com/tambetvali/exponential-whispers",
+   "created": "2026-02",
+   "summary": "Web app (TypeScript)"
+  },
+  {
+   "name": "mind-sculptor-engine",
+   "url": "https://github.com/tambetvali/mind-sculptor-engine",
+   "created": "2026-01",
+   "summary": "Web app (TypeScript)"
+  },
+  {
+   "name": "chem-visions-ai",
+   "url": "https://github.com/tambetvali/chem-visions-ai",
+   "created": "2026-02",
+   "summary": "Web app (TypeScript)"
+  },
+  {
+   "name": "confident-ai-craft",
+   "url": "https://github.com/tambetvali/confident-ai-craft",
+   "created": "2026-02",
+   "summary": "Web app (TypeScript)"
+  }
+ ]
+}

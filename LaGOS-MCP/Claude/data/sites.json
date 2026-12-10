@@ -1,0 +1,13 @@
+{
+ "_doc": "Major Laegna/SpiReason web addresses. Every Claude-version of the MCP returns this so an AI can enter the world of Laegna.",
+ "home": "https://spireason.neocities.org",
+ "notion_database": "https://laegna.notaku.site",
+ "github": "https://github.com/tambetvali",
+ "docs_repo": "https://github.com/tambetvali/LaegnaDocumentation",
+ "claude_repo": "https://github.com/tambetvali/ClaudeLaegnaSpireason",
+ "mcp_repo": "https://github.com/tambetvali/LaeGOS-AI",
+ "sheep_counters": "https://github.com/tambetvali/Laegna-Sheep-Counters",
+ "logo_gallery": "https://github.com/tambetvali/Laegna-Logo-Gallery",
+ "laegos_widgets_live": "https://laegna.pythonanywhere.com/",
+ "note": "Notion/notaku is a frozen Laegna Studies collection, not a document manager. Cheat sheets are in the left menu of the home page."
+}

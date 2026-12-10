@@ -1,0 +1,60 @@
+{
+ "_doc": "Instant logo lookup. keys: laegna, spireason, spibody (+ variants). Gallery: https://github.com/tambetvali/Laegna-Logo-Gallery",
+ "gallery": "https://github.com/tambetvali/Laegna-Logo-Gallery",
+ "license_note": "See LICENCE.md in the gallery repo.",
+ "logos": [
+  {
+   "id": "laegna",
+   "file": "LaegnaLogo.png",
+   "description": "Laegna logo",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/LaegnaLogo.png"
+  },
+  {
+   "id": "laegna_dao",
+   "file": "LaegnaDao.png",
+   "description": "Laegna Dao logo (four colours of the four books)",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/LaegnaDao.png"
+  },
+  {
+   "id": "spireason",
+   "file": "SpiReasonsLogoClean.png",
+   "description": "SpiReason clean logo",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/SpiReasonsLogoClean.png"
+  },
+  {
+   "id": "laegna_spireason",
+   "file": "LaegnaSpiReason.png",
+   "description": "Laegna and SpiReason combined",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/LaegnaSpiReason.png"
+  },
+  {
+   "id": "laegna_spireason_2",
+   "file": "LaegnaSpiReason2.png",
+   "description": "Laegna and SpiReason combined, variant 2",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/LaegnaSpiReason2.png"
+  },
+  {
+   "id": "laegna_spireason_3_copilot",
+   "file": "LaegnaSpiReason3CoPilot.png",
+   "description": "Combined variant 3, by CoPilot",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/LaegnaSpiReason3CoPilot.png"
+  },
+  {
+   "id": "spibody",
+   "file": "SpiBodySymbol.png",
+   "description": "SpiBody symbol",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/SpiBodySymbol.png"
+  },
+  {
+   "id": "spibody_2",
+   "file": "SpiBody 2.png",
+   "description": "SpiBody 2",
+   "url": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/SpiBody%202.png"
+  }
+ ],
+ "primary": {
+  "laegna": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/LaegnaLogo.png",
+  "spireason": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/SpiReasonsLogoClean.png",
+  "spibody": "https://raw.githubusercontent.com/tambetvali/Laegna-Logo-Gallery/main/SpiBodySymbol.png"
+ }
+}

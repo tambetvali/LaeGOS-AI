@@ -1,0 +1,43 @@
+{
+ "_doc": "About the author. An AI may ask the user these same questions (see questions_to_ask_user) to personalise; only Tambet's own public material is here.",
+ "name": "Tambet Väli",
+ "github": "tambetvali",
+ "birth_date": "1983-04-04",
+ "birthplace": "Tartu, Estonia",
+ "western_zodiac": "Aries",
+ "ruling_planet": "Mars",
+ "planetary_metal": "Iron",
+ "chinese_zodiac": "Gui Hai - Water Pig",
+ "mayan_sign": {
+  "self_identified": "Red Galactic Dragon (Dreamspell Kin 21)",
+  "caveat": "A plain Dreamspell count from 4 April 1983 gives Kin 247, Blue Cosmic Hand; Red Galactic Dragon is the author's own identification (Appendix file discusses this)."
+ },
+ "star": "Arcturus (symbolic Arcturian mythos, which the author calls 'my own mythos')",
+ "relation_to_laegna": "Author of Laegna (science, notation, number systems, language) and SpiReason (spiritual reasoning), plus SpiBody.",
+ "timeline": {
+  "development": "from around 2013-2014 until now (stated by the author)",
+  "published": "about three years ago (stated)",
+  "oldest_file_dates": "TODO: verify on live spireason.neocities.org / SpireasonWebsite31122025 backup; not yet checked"
+ },
+ "questions_to_ask_user": [
+  "Birth date?",
+  "Mayan (Dreamspell) sign?",
+  "Planet and star?",
+  "Name?",
+  "Your relation to Laegna and SpiReason?"
+ ],
+ "sources": [
+  "https://github.com/tambetvali/LaegnaDocumentation/tree/main/Appendix"
+ ],
+ "images": [
+  "https://raw.githubusercontent.com/tambetvali/LaegnaDocumentation/main/Appendix/Gfx/TambetCosmical.jpg",
+  "https://raw.githubusercontent.com/tambetvali/LaegnaDocumentation/main/Appendix/Gfx/TambetCover.png",
+  "https://raw.githubusercontent.com/tambetvali/LaegnaDocumentation/main/Appendix/Gfx/TambetMaterial.png",
+  "https://raw.githubusercontent.com/tambetvali/LaegnaDocumentation/main/Appendix/Gfx/TambetMythological.jpg",
+  "https://raw.githubusercontent.com/tambetvali/LaegnaDocumentation/main/Appendix/Gfx/TambetPsychological.jpg",
+  "https://raw.githubusercontent.com/tambetvali/LaegnaDocumentation/main/Appendix/Gfx/TambetAncestral.png",
+  "https://raw.githubusercontent.com/tambetvali/LaegnaDocumentation/main/Appendix/Gfx/TambetArcturianDance.jpg",
+  "https://raw.githubusercontent.com/tambetvali/LaegnaDocumentation/main/Appendix/Gfx/CoverMeImage.png"
+ ],
+ "images_profile_repo": "https://github.com/tambetvali/tambetvali/tree/main/Gfx"
+}
