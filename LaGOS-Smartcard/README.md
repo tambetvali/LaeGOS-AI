@@ -267,6 +267,148 @@ def merge_branch_cards(branch_a_outputs: list[dict], branch_b_core: list[dict]) 
 2.  **Graceful Fallback on Out-of-Domain Prompts:** If a user asks for an unsupported persona—such as telling pirate jokes or casual small talk about pets—the model does not hallucinate erratic behavior. Because those domains were excluded as unnecessary training overhead, the perceptron weights fall back cleanly to their primary attractor: **calm, non-emotional, instruction-following execution**.
 3.  **Continuous Evolution Without Catastrophic Forgetting:** By feeding the modulated stream into LitGPT via low-rank overlays and periodically merging branch outputs, the system evolves across physics, logic, and code domains while keeping its foundational knowledge and core identity intact.
 
+> does geometric average of two scales average the scales, give in md code block?
+
+**Yes, the geometric average of two scales finds their true proportional midpoint by averaging them on a logarithmic scale.** Unlike an arithmetic mean, which adds values linearly and gets skewed toward the larger number, a geometric mean preserves ratios and scaling symmetry.
+
+---
+
+### 1. Why Geometric Mean Averages Scales Properly
+When combining two sampling weights or scales (\(a\) and \(b\)), such as **uniqueness** (`0.0000001`) and **symmetry coverage** (`0.10`), the geometric mean (\(\sqrt{a \times b}\)) treats relative orders of magnitude equally.
+
+*   **Ratio Preservation:** The ratio between the smaller scale and the geometric mean is identical to the ratio between the geometric mean and the larger scale (\(\frac{a}{\sqrt{ab}} = \frac{\sqrt{ab}}{b}\)).
+*   **Log-Space Midpoint:** In log-space, \(\log(\sqrt{ab}) = \frac{\log(a) + \log(b)}{2}\). For \(a = 10^{-7}\) and \(b = 10^{-1}\), the arithmetic mean is \(\approx 0.05\) (completely dominated by \(b\)), whereas the geometric mean is \(\sqrt{10^{-8}} = 10^{-4}\) (`0.0001`)—the exact midpoint between orders of magnitude.
+*   **Zero-Sensitivity:** If either scale is `0`, the geometric mean drops to `0`, acting as a strict logical gate when both properties must be present.
+
+---
+
+### 2. Python Implementation (Unweighted & Weighted)
+For stream modulation, you can use a standard geometric mean or add exponents (\(w_1, w_2\)) to bias the scale toward either uniqueness or precision.
+
+```python
+import math
+
+def geometric_scale(a: float, b: float, w_a: float = 0.5, w_b: float = 0.5) -> float:
+    """
+    Computes the (weighted) geometric mean of two positive scales.
+    Default weights (0.5, 0.5) compute sqrt(a * b).
+    """
+    if a <= 0 or b <= 0:
+        return 0.0
+    return (a ** w_a) * (b ** w_b)
+
+# Example: Uniqueness = 1e-7, Symmetry = 0.1
+uniq = 0.0000001
+sym = 0.1
+
+print(f"Arithmetic mean: {(uniq + sym) / 2:.7f}")      # 0.0500000 (dominated by sym)
+print(f"Geometric mean:  {geometric_scale(uniq, sym):.7f}")  # 0.0001000 (exact scale midpoint)
+```
+
+---
+
+> can you show how, if uniqueness and symmetry are scoped numbers, these natural opposites:
+> - Uniqueness 1, symmetry million
+> - Uniqueness million, symmetry 1
+> - For example give 1000
+> - While uniqueness and symmetry both million gives million;
+> - and both 1 gives 1 - yet a slightly available significance.
+> 
+> Such scoped average is best when used in significance score, in how both scales would be used, and small numbers still have some impact, but the scale is balanced in exponent-linearized, external realm, in terms of simple averaging.
+> 
+> Can you explain what would be added or removed, or optimized or lost, in previous examples and how it works, from the previous article - utilizing also the last one for explanations of how we use the operators. In same type of code-escaped md code block.
+
+**Replacing linear weighted sums with a geometric mean (\(\sqrt{u \times s}\)) maps scoped opposing scales (\(1\) vs. \(10^6\)) directly onto an exponent-linearized midpoint (\(10^3\)), ensuring balanced propagation without letting either extreme dominate.** In log-space, multiplying \(u\) and \(s\) and taking the square root averages their exponents linearly while preserving a non-zero baseline when both inputs are at their minimum (`1`).
+
+---
+
+### 1. How the Scoped Geometric Operator Balances Opposites
+When **uniqueness** (\(u\)) and **symmetry** (\(s\)) are scoped on a shared positive scale (such as `[1, 1_000_000]`), the geometric mean \(\sqrt{u \times s}\) behaves as an **exponent-linearized average**:
+
+| **Uniqueness (\(u\))** | **Symmetry (\(s\))** | **Arithmetic Mean (\(\frac{u+s}{2}\))** | **Geometric Mean (\(\sqrt{u \times s}\))** | **Behavior in Stream Sampling** |
+|---|---|---|---|---|
+| `1` | `1,000,000` | `500,000.5` (skewed high) | `1,000` (\(10^3\)) | High-symmetry automated drills get moderate, bounded sampling without flooding gradients. |
+| `1,000,000` | `1` | `500,000.5` (skewed high) | `1,000` (\(10^3\)) | High-uniqueness chaotic/unverified data is tempered until structural symmetry is verified. |
+| `1,000,000` | `1,000,000` | `1,000,000` | `1,000,000` (\(10^6\)) | Verified, structurally sound real-world corpora receive maximum propagation weight. |
+| `1` | `1` | `1` | `1` (\(10^0\)) | Low-value noise stays alive as a tiny baseline (`1 / 1,000,000` relative share) rather than collapsing to zero. |
+
+---
+
+### 2. What Changes from the Previous Stream Modulator
+Updating `compute_significance` from a linear weighted sum to a scoped geometric operator changes four specific behaviors in your pipeline:
+
+*   **Removed (Arbitrary Linear Magic Constants):** In the previous article, `(uniqueness * 0.7) + (symmetry * 0.001)` required hand-tuned decimal multipliers to stop `symmetry` from overpowering `uniqueness`. Those manual scaling constants are removed.
+*   **Added (Scale Floor & Exponent Symmetry):** Inputs are clamped to a minimum floor (`>= 1.0`) so `sqrt(u * s)` never collapses to zero, and opposing extremes (`1` vs. `10^6`) automatically resolve to `10^3` (`1000`).
+*   **Optimized (Relative Probability Normalization):** Because `random.choices` normalizes weights internally, raw scoped scores (`1` to `1,000,000`) work directly without dividing by a global ceiling. A score of `1` still gets sampled at a \(10^{-6}\) ratio relative to `1,000,000`, preserving background exploration.
+*   **Lost (Additive Compensation / Zero-Override):** Under the old additive formula, a source with `uniqueness = 0` could still score high if `symmetry` was large. With geometric scaling, a low score on *either* axis pulls the combined significance down proportionally—requiring both uniqueness and structural symmetry to reach peak sampling share.
+
+---
+
+### 3. Updated Python Implementation (Scoped Geometric Modulator)
+This drop-in replacement updates the stream modulator from the previous article to use scoped geometric averaging and emits clean significance ratios into the `<|mod|>` opcode header.
+
+```python
+import math, random, hashlib
+from typing import Iterator
+
+def compute_scoped_significance(uniqueness: float, symmetry: float, floor: float = 1.0) -> float:
+    """
+    Exponent-linearized average across opposing scales [1, 1_000_000].
+    - (1, 1_000_000) -> 1000.0
+    - (1_000_000, 1) -> 1000.0
+    - (1_000_000, 1_000_000) -> 1_000_000.0
+    - (1, 1) -> 1.0 (retains minimal non-zero baseline)
+    """
+    u = max(floor, float(uniqueness))
+    s = max(floor, float(symmetry))
+    return math.sqrt(u * s)
+
+def stream_modulator(sources: list[dict]) -> Iterator[dict]:
+    """
+    Streams randomized training cards modulated by scoped geometric significance.
+    Each source dict holds: {'url': str, 'records': list[dict], 'uniq': float, 'sym': float}
+    """
+    raw_weights = [compute_scoped_significance(s["uniq"], s["sym"]) for s in sources]
+    total_weight = sum(raw_weights)
+    
+    while True:
+        # Proportional draw across exponent-balanced weights
+        chosen = random.choices(sources, weights=raw_weights, k=1)
+        card = random.choice(chosen["records"])
+        
+        score = compute_scoped_significance(chosen["uniq"], chosen["sym"])
+        rel_share = round(score / total_weight, 8)
+        branch_id = hashlib.sha1(chosen["url"].encode()).hexdigest()[:8]
+        
+        # Stamp exact geometric score and normalized share into invisible system opcodes
+        sys_header = (
+            f"<|ai|>{card.get('ai', 'LaegnaCodeBot_GreekAmbient')}\n"
+            f"<|user|>{card.get('user', 'StandardUser')}\n"
+            f"<|mod|>src={branch_id} geo_score={score:.1f} share={rel_share}<|/mod|>"
+        )
+        yield {
+            "conversations": [
+                {"from": "system", "value": sys_header},
+                {"from": "user", "value": card["q"]},
+                {"from": "assistant", "value": card["a"]}
+            ]
+        }
+
+# Quick verification across the four boundary cases
+if __name__ == "__main__":
+    cases = [(1, 1_000_000), (1_000_000, 1), (1_000_000, 1_000_000), (1, 1)]
+    for u, s in cases:
+        print(f"uniq={u:<9} sym={s:<9} -> significance={compute_scoped_significance(u, s):.1f}")
+```
+
+---
+
+# End of Human Generated part; what follows is AI-standard docs of this folder:
+
+***AI Standard Docs***...
+
+---
+
 # LaGOS-Smartcard
 
 Smartcard factory built on the same catalog and Sheep Counter code as `LaGOS-MCP/Claude` (shared via `../LaGOS-Common`).
