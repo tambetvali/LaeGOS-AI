@@ -274,16 +274,16 @@ def merge_branch_cards(branch_a_outputs: list[dict], branch_b_core: list[dict]) 
 ---
 
 ### 1. Why Geometric Mean Averages Scales Properly
-When combining two sampling weights or scales (\(a\) and \(b\)), such as **uniqueness** (`0.0000001`) and **symmetry coverage** (`0.10`), the geometric mean (\(\sqrt{a \times b}\)) treats relative orders of magnitude equally.
+When combining two sampling weights or scales ($a$ and $b$), such as **uniqueness** (`0.0000001`) and **symmetry coverage** (`0.10`), the geometric mean ($\sqrt{a \times b}$) treats relative orders of magnitude equally.
 
-*   **Ratio Preservation:** The ratio between the smaller scale and the geometric mean is identical to the ratio between the geometric mean and the larger scale (\(\frac{a}{\sqrt{ab}} = \frac{\sqrt{ab}}{b}\)).
-*   **Log-Space Midpoint:** In log-space, \(\log(\sqrt{ab}) = \frac{\log(a) + \log(b)}{2}\). For \(a = 10^{-7}\) and \(b = 10^{-1}\), the arithmetic mean is \(\approx 0.05\) (completely dominated by \(b\)), whereas the geometric mean is \(\sqrt{10^{-8}} = 10^{-4}\) (`0.0001`)—the exact midpoint between orders of magnitude.
+*   **Ratio Preservation:** The ratio between the smaller scale and the geometric mean is identical to the ratio between the geometric mean and the larger scale ($\frac{a}{\sqrt{ab}} = \frac{\sqrt{ab}}{b}$).
+*   **Log-Space Midpoint:** In log-space, $\log(\sqrt{ab}) = \frac{\log(a) + \log(b)}{2}$. For $a = 10^{-7}$ and $b = 10^{-1}$, the arithmetic mean is $\approx 0.05$ (completely dominated by $b$), whereas the geometric mean is $\sqrt{10^{-8}} = 10^{-4}$ (`0.0001`)—the exact midpoint between orders of magnitude.
 *   **Zero-Sensitivity:** If either scale is `0`, the geometric mean drops to `0`, acting as a strict logical gate when both properties must be present.
 
 ---
 
 ### 2. Python Implementation (Unweighted & Weighted)
-For stream modulation, you can use a standard geometric mean or add exponents (\(w_1, w_2\)) to bias the scale toward either uniqueness or precision.
+For stream modulation, you can use a standard geometric mean or add exponents ($w_1, w_2$) to bias the scale toward either uniqueness or precision.
 
 ```python
 import math
@@ -318,19 +318,19 @@ print(f"Geometric mean:  {geometric_scale(uniq, sym):.7f}")  # 0.0001000 (exact 
 > 
 > Can you explain what would be added or removed, or optimized or lost, in previous examples and how it works, from the previous article - utilizing also the last one for explanations of how we use the operators. In same type of code-escaped md code block.
 
-**Replacing linear weighted sums with a geometric mean (\(\sqrt{u \times s}\)) maps scoped opposing scales (\(1\) vs. \(10^6\)) directly onto an exponent-linearized midpoint (\(10^3\)), ensuring balanced propagation without letting either extreme dominate.** In log-space, multiplying \(u\) and \(s\) and taking the square root averages their exponents linearly while preserving a non-zero baseline when both inputs are at their minimum (`1`).
+**Replacing linear weighted sums with a geometric mean ($\sqrt{u \times s}$) maps scoped opposing scales ($1$ vs. $10^6$) directly onto an exponent-linearized midpoint ($10^3$), ensuring balanced propagation without letting either extreme dominate.** In log-space, multiplying $u$ and $s$ and taking the square root averages their exponents linearly while preserving a non-zero baseline when both inputs are at their minimum (`1`).
 
 ---
 
 ### 1. How the Scoped Geometric Operator Balances Opposites
-When **uniqueness** (\(u\)) and **symmetry** (\(s\)) are scoped on a shared positive scale (such as `[1, 1_000_000]`), the geometric mean \(\sqrt{u \times s}\) behaves as an **exponent-linearized average**:
+When **uniqueness** ($u$) and **symmetry** ($s$) are scoped on a shared positive scale (such as `[1, 1_000_000]`), the geometric mean $\sqrt{u \times s}$ behaves as an **exponent-linearized average**:
 
-| **Uniqueness (\(u\))** | **Symmetry (\(s\))** | **Arithmetic Mean (\(\frac{u+s}{2}\))** | **Geometric Mean (\(\sqrt{u \times s}\))** | **Behavior in Stream Sampling** |
+| **Uniqueness ($u$)** | **Symmetry ($s$)** | **Arithmetic Mean ($\frac{u+s}{2}$)** | **Geometric Mean ($\sqrt{u \times s}$)** | **Behavior in Stream Sampling** |
 |---|---|---|---|---|
-| `1` | `1,000,000` | `500,000.5` (skewed high) | `1,000` (\(10^3\)) | High-symmetry automated drills get moderate, bounded sampling without flooding gradients. |
-| `1,000,000` | `1` | `500,000.5` (skewed high) | `1,000` (\(10^3\)) | High-uniqueness chaotic/unverified data is tempered until structural symmetry is verified. |
-| `1,000,000` | `1,000,000` | `1,000,000` | `1,000,000` (\(10^6\)) | Verified, structurally sound real-world corpora receive maximum propagation weight. |
-| `1` | `1` | `1` | `1` (\(10^0\)) | Low-value noise stays alive as a tiny baseline (`1 / 1,000,000` relative share) rather than collapsing to zero. |
+| `1` | `1,000,000` | `500,000.5` (skewed high) | `1,000` ($10^3$) | High-symmetry automated drills get moderate, bounded sampling without flooding gradients. |
+| `1,000,000` | `1` | `500,000.5` (skewed high) | `1,000` ($10^3$) | High-uniqueness chaotic/unverified data is tempered until structural symmetry is verified. |
+| `1,000,000` | `1,000,000` | `1,000,000` | `1,000,000` ($10^6$) | Verified, structurally sound real-world corpora receive maximum propagation weight. |
+| `1` | `1` | `1` | `1` ($10^0$) | Low-value noise stays alive as a tiny baseline (`1 / 1,000,000` relative share) rather than collapsing to zero. |
 
 ---
 
@@ -339,7 +339,7 @@ Updating `compute_significance` from a linear weighted sum to a scoped geometric
 
 *   **Removed (Arbitrary Linear Magic Constants):** In the previous article, `(uniqueness * 0.7) + (symmetry * 0.001)` required hand-tuned decimal multipliers to stop `symmetry` from overpowering `uniqueness`. Those manual scaling constants are removed.
 *   **Added (Scale Floor & Exponent Symmetry):** Inputs are clamped to a minimum floor (`>= 1.0`) so `sqrt(u * s)` never collapses to zero, and opposing extremes (`1` vs. `10^6`) automatically resolve to `10^3` (`1000`).
-*   **Optimized (Relative Probability Normalization):** Because `random.choices` normalizes weights internally, raw scoped scores (`1` to `1,000,000`) work directly without dividing by a global ceiling. A score of `1` still gets sampled at a \(10^{-6}\) ratio relative to `1,000,000`, preserving background exploration.
+*   **Optimized (Relative Probability Normalization):** Because `random.choices` normalizes weights internally, raw scoped scores (`1` to `1,000,000`) work directly without dividing by a global ceiling. A score of `1` still gets sampled at a $10^{-6}$ ratio relative to `1,000,000`, preserving background exploration.
 *   **Lost (Additive Compensation / Zero-Override):** Under the old additive formula, a source with `uniqueness = 0` could still score high if `symmetry` was large. With geometric scaling, a low score on *either* axis pulls the combined significance down proportionally—requiring both uniqueness and structural symmetry to reach peak sampling share.
 
 ---
