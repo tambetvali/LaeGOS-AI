@@ -203,15 +203,15 @@ Below is a lightweight Python stream router that pulls JSON flashcards from dist
 #### Canonical Stream Packet (JSONL over HTTP)
 Each streamed card carries its origin URL, calculated propagation weight, and branch lineage hash.
 
-\```json
+```json
 {"branch": "tree:main/laegna-phys-v3", "src": "laegna-physics-lesson-3.laegnaworkshop.imaginarydomain", "sig": 0.0001, "ai": "LaegnaCodeBot_GreekAmbient", "user": "SystemStream", "q": "Compute invariant band shift for harmonic node 4.", "a": "Shift = 0.25. Like Hermes crossing boundaries without altering the realm."}
 {"branch": "tree:main/core-verified", "src": "local://verified_stories_db", "sig": 0.99, "ai": "LaegnaCodeBot_GreekAmbient", "user": "StandardUser", "q": "Refactor this Python loop into an async generator.", "a": "Use `async def` with `yield` so frames stream without blocking the event loop."}
-\```
+```
 
 #### Minimal Python Stream Modulator & Branch Merger
 This script merges low-significance synthetic streams with high-significance verified corpora using randomized weighted sampling.
 
-\```python
+```python
 import random, hashlib, json
 from typing import Iterator
 
@@ -258,7 +258,7 @@ def merge_branch_cards(branch_a_outputs: list[dict], branch_b_core: list[dict]) 
             seen.add(q_hash)
     random.shuffle(merged)
     return merged
-\```
+```
 
 ---
 
